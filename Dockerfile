@@ -1,0 +1,13 @@
+FROM nginx
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+COPY app.py .
+
+EXPOSE 8100
+
+CMD [ "python","app.py" ]
